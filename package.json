@@ -1,0 +1,59 @@
+{
+  "name": "terminal-error-sound",
+  "displayName": "Terminal Error Sound",
+  "description": "Plays the famous 'faaah' sound when terminal errors occur",
+  "version": "0.0.1",
+  "publisher": "YOUR_PUBLISHER_NAME",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/YOUR_USERNAME/terminal-error-sound"
+  },
+  "icon": "icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": ["Other"],
+  "keywords": ["terminal", "error", "sound", "notification", "audio"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "terminalErrorSound.play",
+        "title": "Play Error Sound"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "terminalErrorSound.play",
+        "key": "ctrl+alt+e",
+        "mac": "cmd+alt+e"
+      }
+    ],
+    "configuration": {
+      "title": "Terminal Error Sound",
+      "properties": {
+        "terminalErrorSound.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/disable the error sound"
+        },
+        "terminalErrorSound.playOnDiagnosticError": {
+          "type": "boolean",
+          "default": false,
+          "description": "Play sound when diagnostic errors appear in files"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package"
+  },
+  "files": [
+    "**/*"
+  ],
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@vscode/vsce": "^2.19.0"
+  }
+}
